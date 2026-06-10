@@ -9,6 +9,7 @@ import OfficerDashboard from './pages/officer/Dashboard'
 import AdminDashboard from './pages/admin/Dashboard'
 import ApplyLoan from './pages/customer/ApplyLoan'
 import LoanDetail from './pages/customer/LoanDetail'
+import PayEMI from './pages/customer/PayEMI'
 
 // Protected Route
 const ProtectedRoute = ({ children, allowedRoles }) => {
@@ -42,6 +43,12 @@ function App() {
                 <Route path="/loan/:id" element={
                     <ProtectedRoute allowedRoles={['CUSTOMER']}>
                         <LoanDetail />
+                    </ProtectedRoute>
+                } />
+
+                <Route path="/pay-emi/:loanId/:emiNumber" element={
+                    <ProtectedRoute allowedRoles={['CUSTOMER']}>
+                        <PayEMI />
                     </ProtectedRoute>
                 } />
                 
